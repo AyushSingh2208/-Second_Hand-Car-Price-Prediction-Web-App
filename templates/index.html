@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Second-Hand Car Price Predictor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2c3e50, #4ca1af);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .form-card {
+      background-color: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      max-width: 480px;
+      width: 100%;
+      animation: fadeIn 1s ease;
+    }
+
+    .form-card h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+      color: #333;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.3s ease;
+      background-color: #f9f9f9;
+    }
+
+    input[type="number"]:focus {
+      border-color: #4ca1af;
+      outline: none;
+      background-color: #fff;
+    }
+
+    .submit-btn {
+      background: #4ca1af;
+      color: #fff;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #3b89a0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <form action="{{ url_for('get_value') }}" method="post">
+    <div class="form-card">
+      <h1>🚘 Predict Car Price</h1>
+
+      <label for="years">Age of the Car (1-10 years)</label>
+      <input type="number" name="years" id="years" min="1" max="10" required>
+
+      <label for="km">Total Kilometers Travelled</label>
+      <input type="number" name="km" id="km" min="0" required>
+
+      <label for="rating">User Rating (1-10)</label>
+      <input type="number" name="rating" id="rating" min="1" max="10" required>
+
+      <label for="condition">Car Condition (1-10)</label>
+      <input type="number" name="condition" id="condition" min="1" max="10" required>
+
+      <button type="submit" class="submit-btn">🔮 Predict</button>
+    </div>
+  </form>
+</body>
+</html>
